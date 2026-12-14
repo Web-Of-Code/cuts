@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data:; media-src cuts-media:; style-src 'self'; script-src 'self'">
+  <title>Cuts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="titlebar">
+    <button id="about" class="brand" data-i18n-title="about.tip" title="About Cuts"><img class="brand-mark" src="../../assets/logo.png" alt=""><span class="brand-name">Cuts</span></button>
+    <button id="open" class="ghost" data-i18n="app.openVideo" data-i18n-title="app.openVideoTip">Open video</button>
+    <span class="lossless-pill" data-i18n="app.lossless" data-i18n-title="app.losslessTip">Lossless</span>
+    <span id="file-meta" class="file-meta"></span>
+    <select id="lang" class="lang-select" data-i18n-aria="lang.label" data-i18n-title="lang.label"></select>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel media-panel">
+      <h2 data-i18n="media.title">Media</h2>
+      <ul id="media-list" class="media-list"></ul>
+      <p id="media-empty" class="hint" data-i18n="media.empty">Your videos appear here. Split recordings stay in name order, ready to join.</p>
+    </aside>
+
+    <section class="stage" id="stage">
+      <video id="video" preload="auto" disablepictureinpicture></video>
+      <div id="empty" class="empty">
+        <img src="../../assets/logo.png" alt="" width="96" height="96">
+        <h1 data-i18n="empty.title">Drop a video to start cutting</h1>
+        <p data-i18n-html="empty.body">MP4 and MOV from any camera, H.264 or H.265.<br>Clips keep the exact quality they were recorded in.</p>
+        <button id="open-empty" class="primary" data-i18n="app.openVideo">Open video</button>
+      </div>
+      <div id="stage-note" class="stage-note" hidden></div>
+      <div id="drop-veil" class="drop-veil" data-i18n="drop.veil" hidden>Drop to add</div>
+    </section>
+
+    <aside class="panel export-panel">
+      <h2><span data-i18n="clips.title">Clips</span> <span id="clip-count" class="count"></span></h2>
+      <ol id="clip-list" class="clip-list"></ol>
+      <p id="clip-empty" class="hint" data-i18n-html="clips.empty">Press <kbd>S</kbd> to slice at the playhead, then <kbd>X</kbd> to remove the sections you don't want.</p>
+      <section id="suggest-box" class="suggest-box" hidden>
+        <h2><span data-i18n="suggest.heading">Suggestions</span> <span id="suggest-count" class="count"></span>
+          <button id="suggest-all" class="link" data-i18n="suggest.acceptAll">Accept all</button></h2>
+        <ul id="suggest-list" class="suggest-list"></ul>
+      </section>
+      <div class="export-box">
+        <div class="segmented" role="radiogroup" data-i18n-aria="clips.exportMode" aria-label="Export mode">
+          <label><input type="radio" name="mode" value="separate" checked><span data-i18n="clips.separate">Separate files</span></label>
+          <label><input type="radio" name="mode" value="join"><span data-i18n="clips.join">Join into one</span></label>
+        </div>
+        <details id="options" class="options">
+          <summary><span data-i18n="opts.title">Options</span> <span id="options-active" class="count"></span></summary>
+          <label class="opt"><span data-i18n="opts.container">File type</span>
+            <select id="opt-container">
+              <option value="keep" data-i18n="opts.containerKeep">Same as source</option>
+              <option value="mp4">MP4</option>
+              <option value="mkv">MKV</option>
+            </select>
+          </label>
+          <label class="opt" id="opt-rotation-label" data-i18n-title="opts.rotationTip"><span data-i18n="opts.rotation">Rotation</span>
+            <select id="opt-rotation">
+              <option value="" data-i18n="opts.rotationKeep">As recorded</option>
+              <option value="0">0°</option>
+              <option value="90">90°</option>
+              <option value="180">180°</option>
+              <option value="270">270°</option>
+            </select>
+          </label>
+          <label class="opt" id="opt-chapters-label" data-i18n-title="opts.chaptersTip"><span data-i18n="opts.chapters">Chapters</span>
+            <select id="opt-chapters">
+              <option value="none" data-i18n="opts.chaptersNone">None</option>
+              <option value="files" data-i18n="opts.chaptersFiles">At each source file</option>
+              <option value="clips" data-i18n="opts.chaptersClips">At each clip</option>
+            </select>
+          </label>
+          <label class="opt check"><input type="checkbox" id="opt-mute"><span data-i18n="opts.mute">Remove audio</span></label>
+          <label class="opt check" data-i18n-title="opts.smartTip" title="Slices land on any frame."><input type="checkbox" id="opt-smart"><span data-i18n="opts.smart">Frame-accurate cuts (smart cut)</span></label>
+        </details>
+        <p id="join-problem" class="warning" hidden></p>
+        <button id="folder" class="folder" data-i18n-title="clips.chooseFolder" title="Choose export folder"><span data-i18n="clips.saveTo">Save to</span><strong id="folder-name">Same as source</strong></button>
+        <button id="export" class="primary" disabled data-i18n-title="export.buttonTip" title="Export (Ctrl+E)">Export</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="editor">
+    <div class="transport">
+      <button id="prev-key" class="icon" data-i18n-title="tool.prevKey" data-i18n-aria="tool.prevKey" title="Previous keyframe (Up)" aria-label="Previous keyframe">
+        <svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg>
+      </button>
+      <button id="play" class="icon play" data-i18n-title="tool.play" data-i18n-aria="tool.play" title="Play or pause (Space)" aria-label="Play or pause">
+        <svg id="play-icon" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>
+      </button>
+      <button id="next-key" class="icon" data-i18n-title="tool.nextKey" data-i18n-aria="tool.nextKey" title="Next keyframe (Down)" aria-label="Next keyframe">
+        <svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2v12l8-6z"/></svg>
+      </button>
+      <span class="timecode"><strong id="time">00:00:00.00</strong> / <span id="duration">00:00:00.00</span></span>
+      <select id="speed" class="speed-select" data-i18n-title="tool.speed" data-i18n-aria="tool.speed" title="Playback speed (J, K, L)" aria-label="Playback speed"></select>
+      <span class="tool-gap"></span>
+      <button id="slice" class="tool" data-i18n-title="tool.sliceTip" title="Slice at the nearest keyframe (S)"><span data-i18n="tool.slice">Slice</span> <kbd>S</kbd></button>
+      <button id="toggle" class="tool" data-i18n-title="tool.toggleTip" title="Remove or restore this section (X)"><span id="toggle-label" data-i18n="tool.remove">Remove</span> <kbd>X</kbd></button>
+      <button id="merge" class="tool" data-i18n-title="tool.mergeTip" title="Remove the slice nearest the playhead (M)"><span data-i18n="tool.merge">Merge</span> <kbd>M</kbd></button>
+      <button id="undo" class="tool" data-i18n="tool.undo" data-i18n-title="tool.undoTip" title="Undo (Ctrl+Z)">Undo</button>
+      <button id="redo" class="tool" data-i18n="tool.redo" data-i18n-title="tool.redoTip" title="Redo (Ctrl+Y)">Redo</button>
+      <button id="split" class="tool" data-i18n="tool.split" data-i18n-title="tool.splitTip" title="Split this video into parts by length or size">Split</button>
+      <button id="suggest" class="tool" data-i18n="tool.suggest" data-i18n-title="tool.suggestTip" title="Find black frames, silence and still stretches to cut">Suggest</button>
+      <span class="tool-gap"></span>
+      <span id="snap-note" class="snap-note"></span>
+      <button id="zoom-out" class="icon" data-i18n-title="tool.zoomOut" data-i18n-aria="tool.zoomOut" title="Zoom out (-)" aria-label="Zoom out">
+        <svg viewBox="0 0 16 16"><path d="M3 7h10v2H3z"/></svg>
+      </button>
+      <button id="zoom-in" class="icon" data-i18n-title="tool.zoomIn" data-i18n-aria="tool.zoomIn" title="Zoom in (+)" aria-label="Zoom in">
+        <svg viewBox="0 0 16 16"><path d="M7 3h2v4h4v2H9v4H7V9H3V7h4z"/></svg>
+      </button>
+    </div>
+    <canvas id="timeline" class="timeline"></canvas>
+  </footer>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title"></h2>
+      <p id="modal-detail"></p>
+      <p id="modal-badge" class="badge" hidden></p>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-bar" class="bar"><div id="modal-fill"></div></div>
+      <ul id="modal-files" class="modal-files"></ul>
+      <div class="modal-actions">
+        <button id="modal-secondary" class="ghost" hidden></button>
+        <button id="modal-primary" class="primary" hidden></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/locales/en.js"></script>
+  <script src="../shared/locales/fr.js"></script>
+  <script src="../shared/locales/es.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="timeline.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

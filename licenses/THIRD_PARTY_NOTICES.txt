@@ -1,0 +1,44 @@
+Cuts - third-party notices
+==========================
+
+Cuts runs FFmpeg and FFprobe as separate programs to read, cut and check
+video. They are not linked into Cuts. Both are free software licensed under
+the GNU General Public License, version 3 (GPL-3.0). The full licence text is
+in GPL-3.0.txt next to this file.
+
+FFmpeg and FFprobe
+------------------
+Version:   6.1.1, "essentials" build by gyan.dev (www.gyan.dev)
+Files:     ffmpeg.exe (from the ffmpeg-static package, release b6.1.1)
+           ffprobe.exe (same release)
+Copyright: (c) 2000-2023 the FFmpeg developers
+Licence:   GPL-3.0 (the build enables --enable-gpl --enable-version3)
+Website:   https://ffmpeg.org
+
+Corresponding source
+--------------------
+FFmpeg 6.1.1 source:
+  https://ffmpeg.org/releases/ffmpeg-6.1.1.tar.xz
+Build (with the versions and sources of every library it includes):
+  https://www.gyan.dev/ffmpeg/builds/
+  https://github.com/GyanD/codexffmpeg/releases/tag/6.1.1
+Binaries as shipped:
+  https://github.com/eugeneware/ffmpeg-static/releases/tag/b6.1.1
+
+Build configuration:
+  --enable-gpl --enable-version3 --enable-static --pkg-config=pkgconf --disable-w32threads --disable-autodetect --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-ffnvcodec --enable-nvdec --enable-nvenc --enable-dxva2 --enable-d3d11va --enable-libvpl --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband
+
+Written offer
+-------------
+For at least three years from the date you received this copy of Cuts, we
+will give anyone who asks a complete machine-readable copy of the source
+code corresponding to the FFmpeg and FFprobe programs shipped with it, on a
+medium customarily used for software interchange, for no more than the cost
+of making and sending the copy.
+Contact: [CONTACT ADDRESS TO BE ADDED]
+
+Electron and Chromium
+---------------------
+Cuts is built with Electron (MIT licence), which includes Chromium and other
+open-source components. Their licences are in LICENSE.electron.txt and
+LICENSES.chromium.html in the Cuts installation folder.

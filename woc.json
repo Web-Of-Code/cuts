@@ -1,0 +1,10 @@
+{
+  "name": "Cuts",
+  "tagline": "Slices clips without re-encoding. Every frame stays as recorded.",
+  "platform": "Windows",
+  "stack": "Electron, JavaScript",
+  "licence": "MIT",
+  "beta": false,
+  "group": null,
+  "site": "https://github.com/Web-Of-Code"
+}

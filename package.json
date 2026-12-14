@@ -1,0 +1,91 @@
+{
+  "name": "cuts",
+  "productName": "Cuts",
+  "version": "1.0.0",
+  "description": "Slice video without converting it. Every exported frame stays exactly as it was recorded.",
+  "author": "Beyond Vision",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main/main.js",
+  "scripts": {
+    "postinstall": "node scripts/fetch-ffprobe.js",
+    "start": "electron .",
+    "test": "node --test test/engine.test.js test/locales.test.js test/cli.test.js",
+    "icons": "python scripts/make_icons.py",
+    "dist": "electron-builder --win"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.beyondvision.cuts",
+    "productName": "Cuts",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "vendor/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "licenses",
+        "to": "licenses"
+      },
+      {
+        "from": "bin",
+        "to": "bin"
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**",
+      "vendor/**"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "signtoolOptions": {
+        "signingHashAlgorithms": [
+          "sha256"
+        ],
+        "rfc3161TimeStampServer": "http://timestamp.digicert.com"
+      }
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Cuts",
+      "license": "licenses/THIRD_PARTY_NOTICES.txt",
+      "artifactName": "Cuts-Setup-${version}.${ext}",
+      "include": "assets/installer.nsh"
+    },
+    "portable": {
+      "artifactName": "Cuts-Portable-${version}.${ext}"
+    },
+    "fileAssociations": [
+      {
+        "ext": [
+          "mp4",
+          "mov",
+          "m4v",
+          "mkv"
+        ],
+        "name": "Video",
+        "role": "Viewer",
+        "rank": "Alternate"
+      }
+    ],
+    "publish": null
+  }
+}
